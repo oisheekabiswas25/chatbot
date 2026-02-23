@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Chatbot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-robot"></i> Document Chatbot</h1>
+            <p class="subtitle">Upload documents and ask questions</p>
+        </header>
+
+        <div class="status-bar" id="statusBar">
+            <i class="fas fa-circle-check"></i> <span id="statusText">Ready</span>
+        </div>
+
+        <div class="upload-section card">
+            <h2><i class="fas fa-upload"></i> Upload Document</h2>
+            <form id="uploadForm">
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.xlsx,.xls" required>
+                    <label for="fileInput" class="file-label">
+                        <i class="fas fa-cloud-arrow-up"></i> Choose File
+                        <span id="fileName">No file chosen</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Upload
+                </button>
+            </form>
+            <div id="uploadStatus" class="upload-status"></div>
+        </div>
+
+        <div class="chat-section card">
+            <h2><i class="fas fa-comments"></i> Chat</h2>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-input-form">
+                <input type="text" id="queryInput" placeholder="Ask a question about your document..." required>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Send
+                </button>
+            </form>
+        </div>
+
+        <div class="actions">
+            <button id="clearBtn" class="btn btn-secondary">
+                <i class="fas fa-trash"></i> Clear All
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
